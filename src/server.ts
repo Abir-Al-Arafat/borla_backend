@@ -13,7 +13,7 @@ async function main() {
   server = app.listen(Number(currentPort), config?.ip as string, () => {
     console.log(
       colors.italic.green.bold(
-        `💫 Simple Server Listening on  http://${config?.ip}:${currentPort} `,
+        `≡ƒÆ½ Simple Server Listening on  http://${config?.ip}:${currentPort} `,
       ),
     );
   });
@@ -25,18 +25,18 @@ async function main() {
   server.on('error', (err: any) => {
     if (err.code === 'EADDRINUSE') {
       console.warn(
-        `⚠️  Port ${currentPort} is in use. Trying next port...`.yellow,
+        `ΓÜá∩╕Å  Port ${currentPort} is in use. Trying next port...`.yellow,
       );
       if (portCount < 10) {
         currentPort++;
         portCount++;
         main(); // retry with next port
       } else {
-        console.error('❌ Max retries reached. Could not start server.'.red);
+        console.error('Γ¥î Max retries reached. Could not start server.'.red);
         process.exit(1);
       }
     } else {
-      console.error('❌ Server error:', err);
+      console.error('Γ¥î Server error:', err);
       process.exit(1);
     }
   });
@@ -55,7 +55,7 @@ async function main() {
 
 //   exec(command, err => {
 //     if (err) {
-//       console.error('🚫 Failed to open browser automatically:', err);
+//       console.error('≡ƒÜ½ Failed to open browser automatically:', err);
 //     }
 //   });
 // };
@@ -63,7 +63,7 @@ async function main() {
 main();
 
 process.on('unhandledRejection', err => {
-  console.log(`😈 unahandledRejection is detected , shutting down ...`, err);
+  console.log(`≡ƒÿê unahandledRejection is detected , shutting down ...`, err);
   if (server) {
     server.close(() => {
       process.exit(1);
@@ -73,7 +73,7 @@ process.on('unhandledRejection', err => {
 });
 
 process.on('uncaughtException', () => {
-  console.log(`😈 uncaughtException is detected , shutting down ...`);
+  console.log(`≡ƒÿê uncaughtException is detected , shutting down ...`);
   process.exit(1);
 });
 
