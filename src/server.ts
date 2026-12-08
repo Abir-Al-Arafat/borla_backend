@@ -13,7 +13,7 @@ async function main() {
   server = app.listen(Number(currentPort), config?.ip as string, () => {
     console.log(
       colors.italic.green.bold(
-        `Γëí╞Æ├å┬╜ Simple Server Listening on  http://${config?.ip}:${currentPort} `,
+        `╬ô├½├¡Γò₧├åΓö£├ÑΓö¼Γò£ Simple Server Listening on  http://${config?.ip}:${currentPort} `,
       ),
     );
   });
@@ -25,18 +25,18 @@ async function main() {
   server.on('error', (err: any) => {
     if (err.code === 'EADDRINUSE') {
       console.warn(
-        `╬ô├£├íΓê⌐Γòò├à  Port ${currentPort} is in use. Trying next port...`.yellow,
+        `Γò¼├┤Γö£┬úΓö£├¡╬ô├¬ΓîÉ╬ô├▓├▓Γö£├á  Port ${currentPort} is in use. Trying next port...`.yellow,
       );
       if (portCount < 10) {
         currentPort++;
         portCount++;
         main(); // retry with next port
       } else {
-        console.error('╬ô┬Ñ├« Max retries reached. Could not start server.'.red);
+        console.error('Γò¼├┤Γö¼├æΓö£┬½ Max retries reached. Could not start server.'.red);
         process.exit(1);
       }
     } else {
-      console.error('╬ô┬Ñ├« Server error:', err);
+      console.error('Γò¼├┤Γö¼├æΓö£┬½ Server error:', err);
       process.exit(1);
     }
   });
@@ -55,7 +55,7 @@ async function main() {
 
 //   exec(command, err => {
 //     if (err) {
-//       console.error('Γëí╞Æ├£┬╜ Failed to open browser automatically:', err);
+//       console.error('╬ô├½├¡Γò₧├åΓö£┬úΓö¼Γò£ Failed to open browser automatically:', err);
 //     }
 //   });
 // };
@@ -63,7 +63,7 @@ async function main() {
 main();
 
 process.on('unhandledRejection', err => {
-  console.log(`Γëí╞Æ├┐├¬ unahandledRejection is detected , shutting down ...`, err);
+  console.log(`╬ô├½├¡Γò₧├åΓö£ΓöÉΓö£┬¼ unahandledRejection is detected , shutting down ...`, err);
   if (server) {
     server.close(() => {
       process.exit(1);
@@ -73,7 +73,7 @@ process.on('unhandledRejection', err => {
 });
 
 process.on('uncaughtException', () => {
-  console.log(`Γëí╞Æ├┐├¬ uncaughtException is detected , shutting down ...`);
+  console.log(`╬ô├½├¡Γò₧├åΓö£ΓöÉΓö£┬¼ uncaughtException is detected , shutting down ...`);
   process.exit(1);
 });
 
