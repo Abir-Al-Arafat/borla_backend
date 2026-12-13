@@ -13,7 +13,7 @@ async function main() {
   server = app.listen(Number(currentPort), config?.ip as string, () => {
     console.log(
       colors.italic.green.bold(
-        `Γò¼├┤Γö£┬╜Γö£┬í╬ô├▓ΓéºΓö£├Ñ╬ô├╢┬úΓö£├æ╬ô├╢┬╝╬ô├▓┬ú Simple Server Listening on  http://${config?.ip}:${currentPort} `,
+        `╬ô├▓┬╝Γö£Γöñ╬ô├╢┬úΓö¼Γò£╬ô├╢┬úΓö¼├¡Γò¼├┤Γö£Γûô╬ô├⌐┬║╬ô├╢┬úΓö£├æΓò¼├┤Γö£ΓòóΓö¼├║╬ô├╢┬úΓö£├ªΓò¼├┤Γö£ΓòóΓö¼Γò¥Γò¼├┤Γö£ΓûôΓö¼├║ Simple Server Listening on  http://${config?.ip}:${currentPort} `,
       ),
     );
   });
@@ -25,18 +25,18 @@ async function main() {
   server.on('error', (err: any) => {
     if (err.code === 'EADDRINUSE') {
       console.warn(
-        `╬ô├▓┬╝Γö£Γöñ╬ô├╢┬úΓö¼├║╬ô├╢┬úΓö£┬íΓò¼├┤Γö£┬¼╬ô├«├ëΓò¼├┤Γö£ΓûôΓö£Γûô╬ô├╢┬úΓö£├í  Port ${currentPort} is in use. Trying next port...`.yellow,
+        `Γò¼├┤Γö£ΓûôΓö¼Γò¥╬ô├╢┬ú╬ô├╢├▒Γò¼├┤Γö£ΓòóΓö¼├║╬ô├╢┬╝Γö£ΓòæΓò¼├┤Γö£ΓòóΓö¼├║╬ô├╢┬úΓö¼├¡╬ô├▓┬╝Γö£Γöñ╬ô├╢┬úΓö¼┬╝Γò¼├┤Γö£┬½Γö£├½╬ô├▓┬╝Γö£Γöñ╬ô├╢┬ú╬ô├╗├┤╬ô├╢┬ú╬ô├╗├┤Γò¼├┤Γö£ΓòóΓö¼├║╬ô├╢┬úΓö£├¡  Port ${currentPort} is in use. Trying next port...`.yellow,
       );
       if (portCount < 10) {
         currentPort++;
         portCount++;
         main(); // retry with next port
       } else {
-        console.error('╬ô├▓┬╝Γö£Γöñ╬ô├╢┬╝Γö£├ª╬ô├╢┬úΓö¼┬╜ Max retries reached. Could not start server.'.red);
+        console.error('Γò¼├┤Γö£ΓûôΓö¼Γò¥╬ô├╢┬ú╬ô├╢├▒Γò¼├┤Γö£ΓòóΓö¼Γò¥╬ô├╢┬úΓö£┬¬Γò¼├┤Γö£ΓòóΓö¼├║╬ô├╢┬╝Γö¼Γò£ Max retries reached. Could not start server.'.red);
         process.exit(1);
       }
     } else {
-      console.error('╬ô├▓┬╝Γö£Γöñ╬ô├╢┬╝Γö£├ª╬ô├╢┬úΓö¼┬╜ Server error:', err);
+      console.error('Γò¼├┤Γö£ΓûôΓö¼Γò¥╬ô├╢┬ú╬ô├╢├▒Γò¼├┤Γö£ΓòóΓö¼Γò¥╬ô├╢┬úΓö£┬¬Γò¼├┤Γö£ΓòóΓö¼├║╬ô├╢┬╝Γö¼Γò£ Server error:', err);
       process.exit(1);
     }
   });
@@ -55,7 +55,7 @@ async function main() {
 
 //   exec(command, err => {
 //     if (err) {
-//       console.error('Γò¼├┤Γö£┬╜Γö£┬í╬ô├▓ΓéºΓö£├Ñ╬ô├╢┬úΓö¼├║╬ô├╢┬╝╬ô├▓┬ú Failed to open browser automatically:', err);
+//       console.error('╬ô├▓┬╝Γö£Γöñ╬ô├╢┬úΓö¼Γò£╬ô├╢┬úΓö¼├¡Γò¼├┤Γö£Γûô╬ô├⌐┬║╬ô├╢┬úΓö£├æΓò¼├┤Γö£ΓòóΓö¼├║╬ô├╢┬╝Γö£ΓòæΓò¼├┤Γö£ΓòóΓö¼Γò¥Γò¼├┤Γö£ΓûôΓö¼├║ Failed to open browser automatically:', err);
 //     }
 //   });
 // };
@@ -63,7 +63,7 @@ async function main() {
 main();
 
 process.on('unhandledRejection', err => {
-  console.log(`Γò¼├┤Γö£┬╜Γö£┬í╬ô├▓ΓéºΓö£├Ñ╬ô├╢┬ú╬ô├╢├ë╬ô├╢┬úΓö¼┬╝ unahandledRejection is detected , shutting down ...`, err);
+  console.log(`╬ô├▓┬╝Γö£Γöñ╬ô├╢┬úΓö¼Γò£╬ô├╢┬úΓö¼├¡Γò¼├┤Γö£Γûô╬ô├⌐┬║╬ô├╢┬úΓö£├æΓò¼├┤Γö£ΓòóΓö¼├║Γò¼├┤Γö£ΓòóΓö£├½Γò¼├┤Γö£ΓòóΓö¼├║╬ô├╢┬╝Γö¼Γò¥ unahandledRejection is detected , shutting down ...`, err);
   if (server) {
     server.close(() => {
       process.exit(1);
@@ -73,7 +73,7 @@ process.on('unhandledRejection', err => {
 });
 
 process.on('uncaughtException', () => {
-  console.log(`Γò¼├┤Γö£┬╜Γö£┬í╬ô├▓ΓéºΓö£├Ñ╬ô├╢┬ú╬ô├╢├ë╬ô├╢┬úΓö¼┬╝ uncaughtException is detected , shutting down ...`);
+  console.log(`╬ô├▓┬╝Γö£Γöñ╬ô├╢┬úΓö¼Γò£╬ô├╢┬úΓö¼├¡Γò¼├┤Γö£Γûô╬ô├⌐┬║╬ô├╢┬úΓö£├æΓò¼├┤Γö£ΓòóΓö¼├║Γò¼├┤Γö£ΓòóΓö£├½Γò¼├┤Γö£ΓòóΓö¼├║╬ô├╢┬╝Γö¼Γò¥ uncaughtException is detected , shutting down ...`);
   process.exit(1);
 });
 
